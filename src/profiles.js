@@ -1,7 +1,7 @@
 // Experimental household profiles; see docs/PROFILES.md for sources and adaptations.
 const PIZZA_PROFILES={
- legacy:{get name(){return PizzaText.t("m055")},hydration:61,salt:3,oil:8,methods:['poolish'],foldDefault:'lamination',pan:false,get note(){return PizzaText.t("m056")}},
- naples:{get name(){return PizzaText.t("m057")},hydration:62,salt:2.8,oil:0,methods:['direct','poolish','biga'],foldDefault:'lamination',pan:false,get note(){return PizzaText.t("m058")}},
+ legacy:{ballWeight:220,get name(){return PizzaText.t("m055")},hydration:61,salt:3,oil:8,methods:['poolish'],foldDefault:'lamination',pan:false,get note(){return PizzaText.t("m056")}},
+ naples:{ballWeight:220,get name(){return PizzaText.t("m057")},hydration:62,salt:2.8,oil:0,methods:['direct','poolish','biga'],foldDefault:'lamination',pan:false,get note(){return PizzaText.t("m058")}},
  round:{get name(){return PizzaText.t("m059")},hydration:62.5,salt:3.1,oil:31,methods:['direct'],foldDefault:'two',ballWeight:220,pan:false,get note(){return PizzaText.t("m060")}},
  roman:{get name(){return PizzaText.t("m061")},hydration:75,salt:2.5,oil:25,methods:['direct','biga'],foldDefault:'two',pan:true,get note(){return PizzaText.t("m062")}}
 };
@@ -17,6 +17,13 @@ function doughAmounts(c){
  const prefermentWater=c.method==='biga'?pf*c.bigaHydration/100:pf;
  if(![flour,water,salt,oil,pf].every(Number.isFinite)||flour<=0||pf>=flour||!Number.isFinite(prefermentWater)||pf<0||prefermentWater<0||prefermentWater>water) throw new Error(PizzaText.t("m064"));
  return {flour,water,salt,oil,poolishFlour:pf,poolishWater:prefermentWater,prefermentFlour:pf,prefermentWater,finalFlour:flour-pf,finalWater:water-prefermentWater,total:flour+water+salt+oil,target};
+}
+function pizzaYield(c,total){
+ const weight=c.ballWeight??220;
+ if(!Number.isFinite(weight)||weight<=0)throw new Error(PizzaText.t('m170'));
+ const count=c.quantity==='pieces'?c.count:Math.floor((total+1e-8)/weight);
+ const rest=Math.max(0,total-count*weight);
+ return PizzaText.t('m234',[count,g(weight),g(rest,2)]);
 }
 function recipePlan(start,bake,c){
  const p=PIZZA_PROFILES[c.profile]; if(!p||!p.methods.includes(c.method)) throw new Error(PizzaText.t("m065"));
@@ -61,7 +68,9 @@ function recipePlan(start,bake,c){
  }else{const restMinutes=finalRestMinutes();event('bulkRest',at,longDirect?PizzaText.t("m102"):p.pan?PizzaText.t("m103"):PizzaText.t("m104"),restMinutes,longDirect?PizzaText.t("m105", [g(c.bulkHours), g(c.bulkTemp)]):PizzaText.t("m106"),false);at=addMin(at,restMinutes)}
  if(longDirect) event('bulkCheck',at,PizzaText.t("m107"),5,PizzaText.t("m108"));
  if(longDirect) at=addMin(at,5);
- if(!p.pan){event('ball',at,PizzaText.t("m109"),15,c.quantity==='pieces'?PizzaText.t("m110", [c.count, g(a.total/c.count)]):PizzaText.t("m111"));at=addMin(at,25)}
+ const yeastGrams=c.method==='poolish'?yeast(a.poolishFlour,c.temp,c.style):c.method==='biga'?a.prefermentFlour*c.bigaYeastPct/100:directYeast;
+ const portions=p.pan?null:pizzaYield(c,a.total+yeastGrams);
+ if(!p.pan){event('ball',at,PizzaText.t("m109"),15,portions);at=addMin(at,25)}
  const fridgeIn=new Date(at),out=addMin(bake,-(p.pan?240:benchBeforeBake(c.temp))),cold=(out-fridgeIn)/3600000;
  if(cold<1||cold>48){
   const earliest=(fridgeIn-start)/3600000+(bake-out)/3600000+1;
@@ -74,7 +83,7 @@ function recipePlan(start,bake,c){
  event('preheat',addMin(bake,-60),PizzaText.t("m127"),5,PizzaText.t("m128"));
  event('bake',bake,PizzaText.t("m129"),0,p.pan?PizzaText.t("m130"):c.profile==='round'?PizzaText.t("m131"):PizzaText.t("m132"));
  events.sort((a,b)=>a.time-b.time);
- return {events,foldMode,longDirect,amounts:a,cold,mix,yeast:c.method==='poolish'?yeast(a.poolishFlour,c.temp,c.style):c.method==='biga'?a.prefermentFlour*c.bigaYeastPct/100:directYeast,totalHours:(bake-start)/3600000};
+ return {events,foldMode,longDirect,amounts:a,cold,mix,portions,yeast:yeastGrams,totalHours:(bake-start)/3600000};
 }
 function validateProcedure(c){
  const range=(name,value,min,max)=>{if(!Number.isFinite(value)||value<min||value>max)throw new Error(PizzaText.t("m133", [name, min, max]))};
