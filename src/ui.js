@@ -22,7 +22,7 @@ function syncFields(){
  if(!p.methods.includes(c.method)) $('method').value=p.methods[0];
  if((p.pan&&c.quantity==='pieces')||(!p.pan&&c.quantity==='pan')) $('quantity').value=p.pan?'pan':'pieces';
  const quantity=$('quantity').value;
- field('flourTotal',quantity==='flour');field('count',quantity!=='flour'||p.pan);field('ballWeight',quantity==='pieces');
+ field('flourTotal',quantity==='flour');field('count',quantity!=='flour'||p.pan);field('ballWeight',!p.pan);
  for(const id of ['width','length','density'])field(id,quantity==='pan');
  const method=$('method').value,longDirect=method==='direct'&&$('directVariant').value==='long';
  field('directVariant',method==='direct');
@@ -44,7 +44,7 @@ function resetProfile(){
  $('flourType').value=p.pan?'strong':'00';
  $('quantity').value=p.pan?'pan':$('profile').value==='legacy'?'flour':'pieces';
  $('count').value=p.pan?1:4;
- $('ballWeight').value=p.ballWeight??250;
+ $('ballWeight').value=p.ballWeight??220;
  calc();
 }
 function validate(){
@@ -66,7 +66,7 @@ function calc({languageChange=false}={}){
   if(running) rebuildQueue(PizzaText.t("m007"),languageChange);
   $('startReminders').disabled=false;$('exportCalendar').disabled=false;
  }catch(error){
-  current=null;$('results').replaceChildren();text($('results'),'p',error.message,'card warning');$('eventChoices').replaceChildren();
+  $('pizzaYield').textContent='';current=null;$('results').replaceChildren();text($('results'),'p',error.message,'card warning');$('eventChoices').replaceChildren();
   stopReminders(PizzaText.t("m008"));$('startReminders').disabled=true;$('exportCalendar').disabled=true;
  }
 }
@@ -78,11 +78,13 @@ function render(wins){
  text(card,'p',PizzaText.t("m019", [PIZZA_PROFILES[c.profile].name, c.method==='poolish'?PizzaText.t("m015"):c.method==='biga'?PizzaText.t("m016"):current.longDirect?PizzaText.t("m017"):PizzaText.t("m018"), g(current.totalHours), g(current.cold)]),'ok');
  if(current.start<new Date())text(card,'p',PizzaText.t("m020"),'note');
  if(c.method==='biga')text(card,'p',PizzaText.t("m021", [g(a.prefermentFlour), g(a.prefermentWater), g(c.bigaYeastPct,2), g(a.finalFlour), g(a.finalWater), g(c.bigaHours), g(c.bigaTemp)]),'note');
+ $('pizzaYield').textContent=current.portions??'';
+ if(current.portions)text(card,'strong',current.portions,'portionSummary');
  const summary=text(card,'div','','summary');
  for(const [label,value] of [[PizzaText.t("m022"),`${g(a.flour)} g`],[PizzaText.t("m023"),`${g(a.water)} g`],[PizzaText.t("m024"),`${g(a.salt)} g`],[PizzaText.t("m025"),`${g(a.oil)} g`],[PizzaText.t("m026"),`${g(current.yeast,2)} g`],[PizzaText.t("m027"),`${g(a.total+current.yeast)} g`]]){
   const cell=text(summary,'div','');text(cell,'span',label,'pill');text(cell,'strong',value);
  }
- if(c.quantity!=='flour')text(card,'p',PIZZA_PROFILES[c.profile].pan?PizzaText.t("m028", [c.count, c.width, c.length, g(a.total/c.count)]):PizzaText.t("m029", [c.count, g(a.total/c.count)]),'note');
+ if(c.quantity!=='flour'&&PIZZA_PROFILES[c.profile].pan)text(card,'p',PizzaText.t("m028", [c.count, c.width, c.length, g(a.total/c.count)]),'note');
  if(c.quantity==='pan')text(card,'p',PizzaText.t("m030", [g(c.density,2)]),'note');
  if(c.temp>=26)text(card,'p',PizzaText.t("m031"),'warning');
  const wrap=text(card,'div','','table-wrap'),table=text(wrap,'table','','timeline'),head=text(table,'thead',''),hr=text(head,'tr','');
