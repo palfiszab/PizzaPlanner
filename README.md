@@ -1,6 +1,8 @@
-# PizzaPlanner v0.6 — fejlesztési példány
+# PizzaPlanner v0.7 — fejlesztési példány
 
-**Mobilbarát v0.6 fejlesztési változat.**
+**v0.7 · Adagtervezés**
+
+Kerek pizzánál állítsd be a buci tömegét (alapérték 220 g). Lisztből indulva a teljes bucik száma és a maradék látható. Darabszám alapján a céladag az élesztő nélküli tömeg, így az élesztő kis tömege a maradékhoz adódik. A Rossa (00, W 310) a 00 időzítését használja. [Gyártói adatlap](https://le5stagioni.com/prodotto/pizza-napoletana-rossa/)
 
 ## Új eljárások
 
