@@ -32,7 +32,7 @@ for(const token of html.matchAll(/<[^>]*>|[^<]+/g)){
  if(!['meta','link','input','br','hr'].includes(tag))stack.push(el);
 }
 for(const el of allElements.filter(e=>e.tag==='select')){el.options=el.children.filter(e=>e.tag==='option');el.value=el.options[0].value}
-let now=Date.UTC(2026,9,17,12), intervals=new Map(),seq=0;
+let now=+new Date(2026,9,17,13), intervals=new Map(),seq=0;
 class FakeDate extends Date{constructor(...args){super(...(args.length?args:[now]))}static now(){return now}}
 const body=allElements.find(e=>e.tag==='body'),storage=new Map();
 const doc={body,documentElement:allElements.find(e=>e.tag==='html'),hidden:false,getElementById:id=>elements[id],createElement:tag=>new Element(tag),addEventListener(){},
@@ -43,6 +43,12 @@ const ctx=vm.createContext({console,Intl,Date:FakeDate,TextEncoder,localStorage:
 for(const name of ['locales','messages','planner','profiles','reminders','availability','ui'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../src',name+'.js'),'utf8'),ctx);
 const run=s=>vm.runInContext(s,ctx),allText=el=>el.textContent+el.children.map(allText).join(' ');
 assert(run('current!==null'),allText(elements.results));
+assert.equal(elements.ballWeight.value,'220');
+assert.equal(elements.ballWeight.disabled,false);
+assert.match(elements.pizzaYield.textContent,/Pizzák száma: 7 /);
+assert.equal(run('pizzaYield({ballWeight:220},440)'), 'Pizzák száma: 2 · 220 g/buci · Maradék: 0 g');
+assert.match(run('pizzaYield({ballWeight:220},219)'),/száma: 0 /);
+assert.match(run('pizzaYield({ballWeight:200},440)'),/száma: 2 .*40 g/);
 for(const mode of ['start','bake'])for(const style of ['fast','normal','long']){
  elements.mode.value=mode;elements.style.value=style;run('calc()');assert.equal(run('current.totalHours'),{fast:24,normal:36,long:48}[style]);assert.equal(elements.style.disabled,false);
 }
@@ -145,4 +151,14 @@ console.log('Nyelvváltás: mezők, időpontok, kijelölések, futó időzítő,
  delete ctx.window.Notification;delete ctx.Notification;
  await elements.testAlert.listeners.click[0]();assert.equal(delivered,2);assert.equal(tones,2);
  console.log('Próbajelzés: hang és értesítési API utánzattal, tiltott/nem támogatott értesítés, terv és időzítő nélkül: OK');
+ 
+ elements.profile.value='naples';elements.profile.change();
+ elements.count.value=16;elements.flourType.value='rossa';elements.flourType.change();
+ assert.equal(elements.ballWeight.value,'220');
+ assert.equal(run('current.amounts.target'),3520);
+ assert.equal(run('current.c.flourType'),'rossa');
+ assert.equal(elements.pizzaYield.textContent,run("current.events.find(e=>e.id==='ball').detail"));
+ elements.profile.value='roman';elements.profile.change();
+ assert.equal(elements.pizzaYield.textContent,'');
+ assert.equal(elements.ballWeight.disabled,true);
 })().catch(error=>{console.error(error);process.exitCode=1;});
