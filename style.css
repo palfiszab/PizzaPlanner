@@ -42,3 +42,5 @@ input[type="datetime-local"]{display:block;width:100%;max-width:100%;min-width:0
  .table-wrap{overflow:visible}
 }
 @media(prefers-reduced-motion:no-preference){button{transition:filter .15s ease}}
+
+#pizzaYield:not(:empty),.portionSummary{display:block;padding:14px;margin:14px 0;background:var(--accent);color:#171717;border-radius:12px;font-weight:700;font-variant-numeric:tabular-nums}
