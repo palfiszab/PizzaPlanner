@@ -1,5 +1,11 @@
 # Változások
 
+## 0.7.0-dev
+
+- Kerek pizzáknál bucik száma, tömege és maradék az űrlapon, az összegzésben és az idővonalon, öt nyelven.
+- 220 g-os alapérték és választható Le 5 Stagioni Pizza Napoletana Rossa.
+- A Git figyelmen kívül hagyja az új .DS_Store fájlokat.
+
 ## 0.6.0-dev — 2026-10-18
 
 - Telefonon egyoszlopos adatbevitel és kártyás idővonal, az öt nyelvhez igazodó oszlopcímkékkel.
