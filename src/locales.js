@@ -1,6 +1,7 @@
 // Complete application catalogs; placeholders must match across languages.
 var PizzaCatalog={
   "hu": {
+    "m234": "Pizzák száma: {0} · {1} g/buci · Maradék: {2} g",
     "m001": "Kísérleti ADY-biga időterv. Az adagolást saját, ADY-val kipróbált receptből add meg. A 45% víz / 18 óra / 18 °C szerkezeti kiindulópont, nem validált ADY-pizzarecept. A megadott környezetet külön biztosítani kell.",
     "m002": "Hosszú direkt változat: az első fermentáció a só bedolgozása után kezdődik, a korai hajtogatásokkal együtt számítjuk; utána bucizás (kerek pizzánál), majd hidegérlelés. Az ADY-adagot saját receptből add meg.",
     "m003": "Kizárólag aktív szárított élesztő (ADY). A meglévő adagolás kísérleti becslés.",
@@ -236,6 +237,7 @@ var PizzaCatalog={
     "test.detail": "Ez csak próba, nem munkafázis. A hangjelzést és az engedélyezett rendszerértesítést is ellenőrizheted."
   },
   "en": {
+    "m234": "Pizzas: {0} · {1} g per ball · Left over: {2} g",
     "m001": "Experimental ADY biga schedule. Enter the dose from your own tested ADY recipe. The defaults of 45% hydration, 18 h and 18 °C are structural starting points, not a validated pizza recipe. Maintain the specified ambient temperature.",
     "m002": "Long direct method: the first fermentation starts after salt incorporation and includes early folds. Then ball round pizzas and refrigerate. Enter ADY from your own recipe.",
     "m003": "Active dry yeast (ADY) only. Existing doses are experimental estimates.",
@@ -471,6 +473,7 @@ var PizzaCatalog={
     "test.detail": "This is a test, not a preparation step. Check the sound and any permitted system notification."
   },
   "it": {
+    "m234": "Pizze: {0} · {1} g per panetto · Avanzo: {2} g",
     "m001": "Programma sperimentale per biga con lievito secco attivo (ADY). Usa la dose della tua ricetta collaudata. 45% acqua / 18 ore / 18 °C sono riferimenti strutturali, non una ricetta validata. Occorre garantire l’ambiente indicato.",
     "m002": "Metodo diretto lungo: la prima fermentazione parte dopo l’aggiunta del sale e comprende le prime pieghe. Seguono lo staglio per le pizze tonde e la maturazione al freddo. Usa la dose ADY della tua ricetta.",
     "m003": "Solo lievito secco attivo (ADY). Le dosi esistenti sono stime sperimentali.",
@@ -706,6 +709,7 @@ var PizzaCatalog={
     "test.detail": "È solo una prova, non una fase di lavoro. Verifica il suono e l’eventuale notifica di sistema autorizzata."
   },
   "fr": {
+    "m234": "Pizzas : {0} · {1} g par pâton · Reste : {2} g",
     "m001": "Planning expérimental de biga à levure sèche active (ADY). Saisissez la dose de votre recette éprouvée. 45 % d’eau / 18 h / 18 °C sont des repères structurels, pas une recette validée. Assurez les conditions indiquées.",
     "m002": "Méthode directe longue : la première fermentation commence après l’incorporation du sel et inclut les premiers rabats. Puis boulage pour les pizzas rondes et maturation au froid. Dose ADY selon votre recette.",
     "m003": "Uniquement de la levure sèche active (ADY). Les doses existantes sont expérimentales.",
@@ -941,6 +945,7 @@ var PizzaCatalog={
     "test.detail": "Ceci est un test, pas une étape de préparation. Vérifiez le son et la notification système si elle est autorisée."
   },
   "de": {
+    "m234": "Pizzen: {0} · {1} g pro Teigling · Rest: {2} g",
     "m001": "Experimenteller Biga-Zeitplan mit aktiver Trockenhefe (ADY). Menge aus eigenem erprobtem Rezept eingeben. 45 % Wasser / 18 Std. / 18 °C sind strukturelle Ausgangswerte, kein validiertes Pizzarezept. Die angegebene Umgebung muss gewährleistet sein.",
     "m002": "Lange direkte Führung: Die erste Gärung beginnt nach dem Einarbeiten des Salzes und umfasst die frühen Faltungen. Danach folgen bei runden Pizzen das Formen der Ballen und die Kühlgare. ADY-Menge aus eigenem Rezept verwenden.",
     "m003": "Ausschließlich aktive Trockenhefe (ADY). Bisherige Mengen sind experimentelle Schätzungen.",
